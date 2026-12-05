@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ਬੁਝਾਰਤ - The Ultimate Punjabi Riddle Adventure</title>
+    <meta name="description" content="Play Punjabi riddles, unlock worlds, and learn Punjabi heritage.">
+    <meta name="keywords" content="punjabi, riddles, bujharat, game, educational, heritage, punjab">
+    <meta property="og:title" content="ਬੁਝਾਰਤ - The Ultimate Punjabi Riddle Adventure">
+    <meta property="og:description" content="Play Punjabi riddles, unlock worlds, and learn Punjabi heritage.">
+    <meta name="twitter:title" content="ਬੁਝਾਰਤ - The Ultimate Punjabi Riddle Adventure">
+    <meta name="twitter:description" content="Play Punjabi riddles, unlock worlds, and learn Punjabi heritage.">
+    <meta name="theme-color" content="#1e1b4b">
+    
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script>
+        if (localStorage.getItem('bujharat_theme') !== 'light') {
+            document.documentElement.classList.add('dark');
+            if (!localStorage.getItem('bujharat_theme')) localStorage.setItem('bujharat_theme', 'dark');
+        }
+        window.tailwind = { darkMode: 'class' };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta+Mahee:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --color-indigo: #1e1b4b; 
+            --color-indigo-light: #312e81;
+            --color-gold: #eab308;
+            --color-gold-dark: #ca8a04;
+            
+            --bg-body: #fffbeb;
+            --bg-surface: #ffffff;
+            --bg-surface-hover: #f8fafc;
+            --text-primary: #334155;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --font-punjabi: 'Mukta Mahee', sans-serif;
+        }
+        .dark {
+            --color-indigo: #6366f1;
+            --color-indigo-light: #818cf8;
+            --bg-body: #0f172a;
+            --bg-surface: #1e293b;
+            --bg-surface-hover: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+        }
+    }
+
+    @layer base {
+        body {
+            font-family: var(--font-punjabi);
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            @apply antialiased transition-colors duration-300;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-indigo-light);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-indigo);
+        }
+    }
+
+    @layer components {
+        .btn-primary {
+            @apply bg-gradient-to-b from-[var(--color-gold)] to-[var(--color-gold-dark)] text-[var(--color-indigo)] font-black py-3 px-6 rounded-2xl border-b-4 border-yellow-700 hover:brightness-110 transform transition-all active:border-b-0 active:translate-y-1 shadow-lg;
+        }
+        .btn-secondary {
+            @apply bg-gradient-to-b from-indigo-500 to-[var(--color-indigo)] text-white font-bold py-3 px-6 rounded-2xl border-b-4 border-indigo-900 hover:brightness-110 transform transition-all active:border-b-0 active:translate-y-1 shadow-lg;
+        }
+        .phulkari-pattern {
+            position: relative;
+        }
+        .phulkari-pattern::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at center, var(--color-gold) 2px, transparent 2.5px),
+                radial-gradient(circle at center, var(--color-indigo-light) 1.5px, transparent 2px);
+            background-size: 40px 40px, 40px 40px;
+            background-position: 0 0, 20px 20px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glass-card {
+            @apply bg-white bg-opacity-90 backdrop-blur-md border border-white/50 shadow-xl;
+        }
+    }
+    </style>
+</head>
+<body class="overflow-hidden h-screen w-screen">
+    <div id="root" class="h-full w-full"></div>
+    
+    <script type="text/babel" src="utils/data.js"></script>
+    <script type="text/babel" src="components/Sidebar.js"></script>
+    <script type="text/babel" src="components/Header.js"></script>
+    <script type="text/babel" src="components/MapNode.js"></script>
+    <script type="text/babel" src="components/WorldMap.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
